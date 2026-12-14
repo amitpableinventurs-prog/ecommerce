@@ -52,7 +52,11 @@ SHOP_CONTACT_EMAIL=
 SHOP_CONTACT_PHONE=
 ```
 
-No Node/Vite build is required: styles are plain CSS in `public/css/app.css`.
+No Node/Vite build is required: storefront styles are in `public/css/store.css`, panel styles in `public/css/app.css`.
+
+The seeder copies illustrated demo images (products, categories, vendor logos) from
+`database/seeders/images` to `storage/app/public/demo`. Replace them by uploading real
+photos from the admin panel.
 
 ## Tests
 ```bash

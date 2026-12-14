@@ -67,6 +67,11 @@ class Product extends Model
         return $this->sale_price !== null && $this->price !== null && (float) $this->sale_price < (float) $this->price;
     }
 
+    public function discountPercent(): ?int
+    {
+        return $this->hasDiscount() ? (int) round((1 - (float) $this->sale_price / (float) $this->price) * 100) : null;
+    }
+
     public function displayPrice(): ?string
     {
         return $this->hasDiscount() ? $this->sale_price : $this->price;

@@ -7,6 +7,7 @@ use App\Models\Enquiry;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
@@ -28,6 +29,7 @@ class DatabaseSeeder extends Seeder
             'company_name' => $v[0], 'name' => $v[1], 'phone' => $v[3], 'address' => $v[4],
             'slug' => Str::slug($v[0]), 'password' => 'password',
             'role' => User::ROLE_VENDOR, 'is_active' => true,
+            'logo' => $this->image('vendors/'.Str::slug($v[0]).'.svg'),
         ]));
 
         $tree = [
@@ -38,9 +40,15 @@ class DatabaseSeeder extends Seeder
         $cats = [];
         $order = 0;
         foreach ($tree as $parent => $children) {
-            $p = Category::updateOrCreate(['slug' => Str::slug($parent)], ['name' => $parent, 'sort_order' => $order++, 'is_active' => true]);
+            $p = Category::updateOrCreate(['slug' => Str::slug($parent)], [
+                'name' => $parent, 'sort_order' => $order++, 'is_active' => true,
+                'image' => $this->image('categories/'.Str::slug($parent).'.svg'),
+            ]);
             foreach ($children as $child) {
-                $cats[$child] = Category::updateOrCreate(['slug' => Str::slug($child)], ['name' => $child, 'parent_id' => $p->id, 'is_active' => true]);
+                $cats[$child] = Category::updateOrCreate(['slug' => Str::slug($child)], [
+                    'name' => $child, 'parent_id' => $p->id, 'is_active' => true,
+                    'image' => $this->image('categories/'.Str::slug($child).'.svg'),
+                ]);
             }
         }
 
@@ -63,7 +71,13 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($products as $i => [$v, $cat, $name, $price, $sale, $featured]) {
-            Product::updateOrCreate(['slug' => Str::slug($name)], [
+            $slug = Str::slug($name);
+            Product::updateOrCreate(['slug' => $slug], [
+                'image' => $this->image("products/{$slug}.svg"),
+                'gallery' => array_values(array_filter([
+                    $this->image("products/{$slug}-2.svg"),
+                    $this->image("products/{$slug}-3.svg"),
+                ])),
                 'vendor_id' => $vendors[$v]->id,
                 'category_id' => $cats[$cat]->id,
                 'name' => $name,
@@ -92,5 +106,22 @@ class DatabaseSeeder extends Seeder
                 'quantity' => 1, 'message' => 'Do you have this in a darker finish?', 'status' => 'contacted',
             ]);
         }
+    }
+
+    /**
+     * Copy a bundled demo image (database/seeders/images) to the public disk
+     * and return its stored path, or null if the file isn't bundled.
+     */
+    private function image(string $relative): ?string
+    {
+        $source = database_path('seeders/images/'.$relative);
+        if (! is_file($source)) {
+            return null;
+        }
+
+        $target = 'demo/'.$relative;
+        Storage::disk('public')->put($target, file_get_contents($source));
+
+        return $target;
     }
 }
