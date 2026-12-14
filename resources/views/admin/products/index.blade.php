@@ -1,8 +1,8 @@
 @extends('layouts.admin')
 @section('title', 'Products')
 @section('content')
-<div class="page-head"><h1>{{ auth()->user()->isAdmin() ? 'Products' : 'My Products' }}</h1>
-    <a class="btn" href="{{ route('admin.products.create') }}">+ Add Product</a></div>
+<div class="page-head"><div><h1>{{ auth()->user()->isAdmin() ? 'Products' : 'My Products' }}</h1><p>{{ auth()->user()->isAdmin() ? 'Every product listed on the store, across all vendors.' : 'Products you sell on the store.' }}</p></div>
+    <a class="btn" href="{{ route('admin.products.create') }}"><x-icon name="plus" size="16"/> Add Product</a></div>
 
 <form class="filters" method="GET">
     <input type="search" name="q" value="{{ request('q') }}" placeholder="Search name or SKU…">
@@ -18,7 +18,7 @@
         <option value="active" @selected(request('status') === 'active')>Active</option>
         <option value="inactive" @selected(request('status') === 'inactive')>Hidden</option>
     </select>
-    <button class="btn btn-light">Filter</button>
+    <button class="btn btn-light"><x-icon name="filter" size="16"/> Filter</button>
     @if (request()->hasAny(['q', 'category', 'vendor', 'status']))<a class="btn btn-light" href="{{ route('admin.products.index') }}">Reset</a>@endif
 </form>
 
@@ -41,10 +41,10 @@
                     @if ($product->is_featured)<span class="badge badge-featured">Featured</span>@endif
                 </td>
                 <td><div class="actions">
-                    @if ($product->is_active)<a class="btn btn-light btn-sm" target="_blank" href="{{ route('product.show', $product) }}">View</a>@endif
-                    <a class="btn btn-light btn-sm" href="{{ route('admin.products.edit', $product) }}">Edit</a>
+                    @if ($product->is_active)<a class="btn btn-light btn-sm" target="_blank" href="{{ route('product.show', $product) }}" title="View on store"><x-icon name="eye" size="14"/></a>@endif
+                    <a class="btn btn-light btn-sm" href="{{ route('admin.products.edit', $product) }}"><x-icon name="edit" size="14"/> Edit</a>
                     <form method="POST" action="{{ route('admin.products.destroy', $product) }}" onsubmit="return confirm('Delete this product?')">@csrf @method('DELETE')
-                        <button class="btn btn-danger btn-sm">Delete</button></form>
+                        <button class="btn btn-danger btn-sm" title="Delete"><x-icon name="trash" size="14"/></button></form>
                 </div></td>
             </tr>
         @empty

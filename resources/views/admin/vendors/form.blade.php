@@ -2,7 +2,7 @@
 @section('title', $vendor->exists ? 'Edit Vendor' : 'Add Vendor')
 @section('content')
 <div class="page-head"><h1>{{ $vendor->exists ? 'Edit Vendor' : 'Add Vendor' }}</h1>
-    <a class="btn btn-light" href="{{ route('admin.vendors.index') }}">← Back</a></div>
+    <a class="btn btn-light" href="{{ route('admin.vendors.index') }}"><x-icon name="arrow-left" size="16"/> Back</a></div>
 
 <form method="POST" enctype="multipart/form-data" class="card" style="max-width:760px"
       action="{{ $vendor->exists ? route('admin.vendors.update', $vendor) : route('admin.vendors.store') }}">

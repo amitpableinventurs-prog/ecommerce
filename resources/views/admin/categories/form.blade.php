@@ -2,7 +2,7 @@
 @section('title', $category->exists ? 'Edit Category' : 'Add Category')
 @section('content')
 <div class="page-head"><h1>{{ $category->exists ? 'Edit Category' : 'Add Category' }}</h1>
-    <a class="btn btn-light" href="{{ route('admin.categories.index') }}">← Back</a></div>
+    <a class="btn btn-light" href="{{ route('admin.categories.index') }}"><x-icon name="arrow-left" size="16"/> Back</a></div>
 
 <form method="POST" enctype="multipart/form-data" class="card" style="max-width:760px"
       action="{{ $category->exists ? route('admin.categories.update', $category) : route('admin.categories.store') }}">

@@ -1,12 +1,12 @@
 @extends('layouts.admin')
 @section('title', 'Categories')
 @section('content')
-<div class="page-head"><h1>Categories</h1>
-    <a class="btn" href="{{ route('admin.categories.create') }}">+ Add Category</a></div>
+<div class="page-head"><div><h1>Categories</h1><p>Organise products into categories and sub-categories.</p></div>
+    <a class="btn" href="{{ route('admin.categories.create') }}"><x-icon name="plus" size="16"/> Add Category</a></div>
 
 <form class="filters" method="GET">
     <input type="search" name="q" value="{{ request('q') }}" placeholder="Search categories…">
-    <button class="btn btn-light">Search</button>
+    <button class="btn btn-light"><x-icon name="search" size="16"/> Search</button>
 </form>
 
 <div class="card table-wrap">
@@ -22,9 +22,9 @@
                 <td>{{ $category->sort_order }}</td>
                 <td><span class="badge badge-{{ $category->is_active ? 'active' : 'inactive' }}">{{ $category->is_active ? 'Active' : 'Hidden' }}</span></td>
                 <td><div class="actions">
-                    <a class="btn btn-light btn-sm" href="{{ route('admin.categories.edit', $category) }}">Edit</a>
+                    <a class="btn btn-light btn-sm" href="{{ route('admin.categories.edit', $category) }}"><x-icon name="edit" size="14"/> Edit</a>
                     <form method="POST" action="{{ route('admin.categories.destroy', $category) }}" onsubmit="return confirm('Delete this category?')">@csrf @method('DELETE')
-                        <button class="btn btn-danger btn-sm">Delete</button></form>
+                        <button class="btn btn-danger btn-sm" title="Delete"><x-icon name="trash" size="14"/></button></form>
                 </div></td>
             </tr>
         @empty

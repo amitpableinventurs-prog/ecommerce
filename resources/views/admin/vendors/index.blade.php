@@ -1,12 +1,12 @@
 @extends('layouts.admin')
 @section('title', 'Vendors')
 @section('content')
-<div class="page-head"><h1>Vendors</h1>
-    <a class="btn" href="{{ route('admin.vendors.create') }}">+ Add Vendor</a></div>
+<div class="page-head"><div><h1>Vendors</h1><p>Seller accounts that can log in and manage their own products.</p></div>
+    <a class="btn" href="{{ route('admin.vendors.create') }}"><x-icon name="plus" size="16"/> Add Vendor</a></div>
 
 <form class="filters" method="GET">
     <input type="search" name="q" value="{{ request('q') }}" placeholder="Search name, company, email…">
-    <button class="btn btn-light">Search</button>
+    <button class="btn btn-light"><x-icon name="search" size="16"/> Search</button>
 </form>
 
 <div class="card table-wrap">
@@ -22,9 +22,9 @@
                 <td><a href="{{ route('admin.enquiries.index', ['vendor' => $vendor->id]) }}">{{ $vendor->enquiries_count }}</a></td>
                 <td><span class="badge badge-{{ $vendor->is_active ? 'active' : 'inactive' }}">{{ $vendor->is_active ? 'Active' : 'Disabled' }}</span></td>
                 <td><div class="actions">
-                    <a class="btn btn-light btn-sm" href="{{ route('admin.vendors.edit', $vendor) }}">Edit</a>
+                    <a class="btn btn-light btn-sm" href="{{ route('admin.vendors.edit', $vendor) }}"><x-icon name="edit" size="14"/> Edit</a>
                     <form method="POST" action="{{ route('admin.vendors.destroy', $vendor) }}" onsubmit="return confirm('Delete this vendor AND all their products?')">@csrf @method('DELETE')
-                        <button class="btn btn-danger btn-sm">Delete</button></form>
+                        <button class="btn btn-danger btn-sm" title="Delete"><x-icon name="trash" size="14"/></button></form>
                 </div></td>
             </tr>
         @empty

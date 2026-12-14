@@ -34,8 +34,16 @@ class DashboardController extends Controller
             $stats['vendors'] = User::vendors()->count();
         }
 
-        $latestEnquiries = (clone $enquiries)->with(['product', 'vendor'])->latest()->limit(8)->get();
+        $latestEnquiries = (clone $enquiries)->with(['product', 'vendor'])->latest()->limit(6)->get();
 
-        return view('admin.dashboard', compact('stats', 'latestEnquiries'));
+        $statusCounts = (clone $enquiries)->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
+
+        $topProducts = (clone $products)
+            ->withCount('enquiries')
+            ->whereHas('enquiries')
+            ->orderByDesc('enquiries_count')
+            ->limit(5)->get();
+
+        return view('admin.dashboard', compact('stats', 'latestEnquiries', 'statusCounts', 'topProducts'));
     }
 }

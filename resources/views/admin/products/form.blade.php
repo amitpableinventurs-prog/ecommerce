@@ -2,7 +2,7 @@
 @section('title', $product->exists ? 'Edit Product' : 'Add Product')
 @section('content')
 <div class="page-head"><h1>{{ $product->exists ? 'Edit Product' : 'Add Product' }}</h1>
-    <a class="btn btn-light" href="{{ route('admin.products.index') }}">← Back</a></div>
+    <a class="btn btn-light" href="{{ route('admin.products.index') }}"><x-icon name="arrow-left" size="16"/> Back</a></div>
 
 @if ($categories->isEmpty())
     <div class="alert alert-error">There are no categories yet. @if (auth()->user()->isAdmin())<a href="{{ route('admin.categories.create') }}">Create a category</a> first.@else Ask the admin to create one.@endif</div>
