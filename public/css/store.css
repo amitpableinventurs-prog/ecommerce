@@ -328,3 +328,7 @@ nav[role=navigation] span[aria-disabled] span{color:#cbd5e1}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}*{animation:none!important;transition:none!important}}
 .p-card .badges,.p-card .quick{pointer-events:none}
 @media(max-width:560px){.hero-stats{gap:22px}.hero-stats strong{font-size:1.5rem}.hero .ctas .btn{width:100%}}
+.price-range{display:flex;align-items:center;gap:6px;margin-top:12px}
+.price-range input{width:100%;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:.88rem}
+.price-range span{color:var(--muted)}
+.price-range .btn{padding:8px 12px;flex:none}

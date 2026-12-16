@@ -92,6 +92,8 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
+        $this->call(GiftHouseCatalogSeeder::class);
+
         if (Enquiry::count() === 0) {
             $p = Product::where('slug', Str::slug('Galaxy Pro 5G Smartphone (8GB/128GB)'))->first();
             Enquiry::create([

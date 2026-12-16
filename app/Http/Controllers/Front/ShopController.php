@@ -58,7 +58,19 @@ class ShopController extends Controller
             $term = '%'.$request->q.'%';
             $query->where(fn ($q) => $q->where('name', 'like', $term)
                 ->orWhere('short_description', 'like', $term)
-                ->orWhere('sku', 'like', $term));
+                ->orWhere('sku', 'like', $term)
+                ->orWhereHas('category', fn ($c) => $c->where('name', 'like', $term)
+                    ->orWhereHas('parent', fn ($p) => $p->where('name', 'like', $term))));
+        }
+
+        // Price / budget filter on the price the customer actually pays.
+        $minPrice = is_numeric($request->input('min_price')) ? max(0, (float) $request->input('min_price')) : null;
+        $maxPrice = is_numeric($request->input('max_price')) ? max(0, (float) $request->input('max_price')) : null;
+        if ($minPrice !== null) {
+            $query->whereRaw('COALESCE(sale_price, price) >= CAST(? AS DECIMAL(12,2))', [$minPrice]);
+        }
+        if ($maxPrice !== null) {
+            $query->whereRaw('COALESCE(sale_price, price) <= CAST(? AS DECIMAL(12,2))', [$maxPrice]);
         }
 
         match ($request->input('sort')) {
@@ -73,6 +85,15 @@ class ShopController extends Controller
             'products' => $query->paginate(12)->withQueryString(),
             'currentCategory' => $category,
             'currentVendor' => $vendor,
+            'minPrice' => $minPrice,
+            'maxPrice' => $maxPrice,
+            'budgets' => [
+                'Under ₹500' => [null, 500],
+                '₹500 – ₹1,000' => [500, 1000],
+                '₹1,000 – ₹2,000' => [1000, 2000],
+                '₹2,000 – ₹5,000' => [2000, 5000],
+                'Above ₹5,000' => [5000, null],
+            ],
             'categories' => Category::active()->whereNull('parent_id')->with(['children' => fn ($q) => $q->where('is_active', true)])->orderBy('sort_order')->orderBy('name')->get(),
             'vendors' => User::vendors()->active()->orderBy('company_name')->get(),
         ]);

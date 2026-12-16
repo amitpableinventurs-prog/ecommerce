@@ -1,0 +1,166 @@
+{
+    "vendor": {
+        "company_name": "Gift House Group",
+        "name": "Gift House Team",
+        "email": "gifthouse@example.com",
+        "phone": "+91 98930 92931",
+        "address": "18 Dhenu Market, Near Regal Square, Indore (M.P.) 452003"
+    },
+    "note": "Prices in INR. 'mrp' is the regular price, 'price' the selling (bulk) price. Printing & GST extra as applicable.",
+    "categories": [
+        {
+            "name": "Apparels",
+            "description": "Quality corporate apparel and branded merchandise: polos, tees, shirts, jackets and blazers.",
+            "art": "polo", "color": "#2563eb", "bg": ["#dbeafe", "#bfdbfe"],
+            "children": [
+                {
+                    "name": "Polo T-Shirts", "art": "polo", "color": "#1d4ed8", "description": "Corporate polo T-shirts, ready for logo printing or embroidery.",
+                    "products": [
+                        {"name": "Camdem Polo", "sku": "APP-CAMDEM", "mrp": 1999, "price": 560, "featured": true, "short": "Classic corporate polo T-shirt, ideal for team uniforms and events.", "color": "#1e3a8a"},
+                        {"name": "Coolmax Polo", "sku": "APP-COOLMAX", "mrp": 2999, "price": 1250, "short": "Moisture-wicking performance polo that keeps you cool all day.", "color": "#0891b2"},
+                        {"name": "Winbarg Cotton Poly Stretch Polo T-Shirt", "sku": "APP-WB-CPS", "mrp": 1599, "price": 550, "short": "Cotton-poly stretch polo by Winbarg with a comfortable fit.", "color": "#dc2626"},
+                        {"name": "Winbarg Bird Eye Stretch Polo T-Shirt", "sku": "APP-WB-BES", "mrp": 1699, "price": 585, "short": "Bird-eye knit stretch polo by Winbarg, breathable and durable.", "color": "#16a34a"}
+                    ]
+                },
+                {
+                    "name": "T-Shirts & Sweatshirts", "art": "tshirt", "color": "#7c3aed", "description": "Round-neck tees and crew-neck sweatshirts for everyday branding.",
+                    "products": [
+                        {"name": "Icero Round Neck T-Shirt", "sku": "APP-ICERO", "mrp": 1299, "price": 645, "short": "Soft round-neck T-shirt with a large printable area.", "art": "tshirt", "color": "#0f172a"},
+                        {"name": "Winbarg Crew Neck T-Shirt", "sku": "APP-WB-CREW", "mrp": 999, "price": 350, "featured": true, "short": "Budget-friendly crew-neck T-shirt by Winbarg for bulk orders.", "art": "tshirt", "color": "#f97316"},
+                        {"name": "Zero Degree Crew Neck Sweatshirt", "sku": "APP-ZERODEG", "mrp": 1399, "price": 650, "short": "Warm crew-neck sweatshirt for winter merchandise and team kits.", "art": "sweatshirt", "color": "#475569"}
+                    ]
+                },
+                {
+                    "name": "Shirts", "art": "shirt", "color": "#0ea5e9", "description": "Formal and semi-formal corporate shirts.",
+                    "products": [
+                        {"name": "Newcastle Shirt", "sku": "APP-NEWCASTLE", "mrp": 2299, "price": 1030, "short": "Smart formal shirt for office uniforms.", "color": "#93c5fd"},
+                        {"name": "Brisbane Shirt", "sku": "APP-BRISBANE", "mrp": 2099, "price": 890, "short": "Easy-care corporate shirt with a tailored look.", "color": "#f8fafc"},
+                        {"name": "Carline Shirt", "sku": "APP-CARLINE", "mrp": 3499, "price": 1450, "featured": true, "short": "Premium cotton shirt with a crisp finish.", "color": "#a5b4fc"},
+                        {"name": "Demian Pro Shirt", "sku": "APP-DEMIAN", "mrp": 3499, "price": 1450, "short": "Premium wrinkle-resistant formal shirt.", "color": "#1e293b"}
+                    ]
+                },
+                {
+                    "name": "Jackets & Hoodies", "art": "jacket", "color": "#0f766e", "description": "Hoodies, fleece jackets and windcheaters for branded winterwear.",
+                    "products": [
+                        {"name": "Leeds Foma Hoodie", "sku": "APP-LEEDS", "mrp": 3499, "price": 1370, "featured": true, "short": "Cosy fleece-lined hoodie with kangaroo pocket.", "art": "hoodie", "color": "#334155"},
+                        {"name": "Austin Hoody", "sku": "APP-AUSTIN", "mrp": 3299, "price": 1950, "short": "Heavyweight hoody for premium winter merchandise.", "art": "hoodie", "color": "#7f1d1d"},
+                        {"name": "Kornad Jacket", "sku": "APP-KORNAD", "mrp": 4499, "price": 2310, "short": "Full-zip padded jacket with a sleek corporate look.", "art": "jacket", "color": "#111827"},
+                        {"name": "Bonded Fleece Jacket", "sku": "APP-BONDED", "mrp": 4499, "price": 1800, "short": "Bonded fleece jacket, warm and lightweight.", "art": "jacket", "color": "#1e40af"},
+                        {"name": "Westminster Windcheater", "sku": "APP-WESTMIN", "mrp": 4499, "price": 1375, "short": "Water-resistant windcheater for outdoor teams.", "art": "jacket", "color": "#0f766e"},
+                        {"name": "Piccadilly Jacket", "sku": "APP-PICCADILLY", "mrp": 3499, "price": 1100, "short": "Lightweight zip jacket for all-season wear.", "art": "jacket", "color": "#9a3412"}
+                    ]
+                },
+                {
+                    "name": "Blazers & Trousers", "art": "blazer", "color": "#1f2937", "description": "Tailored blazers and trousers for formal corporate wear.",
+                    "products": [
+                        {"name": "Daniel Kint Blazer", "sku": "APP-DANIEL", "mrp": 12999, "price": 5470, "featured": true, "short": "Tailored premium blazer for leadership and formal events.", "art": "blazer", "color": "#1f2937"},
+                        {"name": "Nashvilla Pant", "sku": "APP-NASHVILLA", "mrp": 2299, "price": 1650, "short": "Smart-fit formal trousers.", "art": "pant", "color": "#374151"}
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Corporate Gifts",
+            "description": "Elegant corporate gifts for every occasion: drinkware, desk accessories, gift sets, gadgets and more.",
+            "art": "giftbox", "color": "#e11d48", "bg": ["#ffe4e6", "#fecdd3"],
+            "children": [
+                {
+                    "name": "Drinkware", "art": "bottle", "color": "#0891b2", "description": "Insulated bottles, infuser bottles and steel mugs.",
+                    "products": [
+                        {"name": "H361 – Ribd Insulated Steel Bottle with Flip Top Lid (750 ml)", "sku": "H361", "mrp": 820, "price": 300, "featured": true, "short": "Keeps hot & cold for 4–6 hours · Carry strap · Capacity approx. 750 ml.", "art": "bottle", "color": "#0f172a"},
+                        {"name": "H374 – ClearSip Spin Borosilicate Infuser Glass Bottle (425 ml)", "sku": "H374", "mrp": 900, "price": 450, "short": "Double-wall borosilicate glass with magnetic SS infuser basket · Premium carry belt · Approx. 425 ml.", "art": "glassbottle", "color": "#14b8a6"},
+                        {"name": "H249a – Lincoln Lite 2-Tone Stainless Steel Mug with Lid (300 ml)", "sku": "H249A", "mrp": 599, "price": 210, "short": "Leak-proof · BPA free · Electropolished inner steel · Approx. 300 ml.", "art": "mug", "color": "#2563eb"}
+                    ]
+                },
+                {
+                    "name": "Desk & Stationery", "art": "notebook", "color": "#7c3aed", "description": "Writing pads, pen stands, phone stands and notebook sets for the office desk.",
+                    "products": [
+                        {"name": "B210 – Foldable Writing Pad with Phone and Pen Stand", "sku": "B210", "mrp": 1010, "price": 400, "short": "Foldable writing pad that doubles as a phone and pen stand.", "art": "writingpad", "color": "#78350f"},
+                        {"name": "L196 – TablePen Square: Large Table Stand Pen with Fixed Base", "sku": "L196", "mrp": 270, "price": 75, "short": "Large square-base table pen with spring-attached pen.", "art": "penstand", "color": "#1e293b"},
+                        {"name": "L197 – TablePen Triangle: Table Stand Pen with Fixed Base", "sku": "L197", "mrp": 200, "price": 50, "short": "Triangle-base table pen with spring-attached pen.", "art": "penstand", "color": "#0369a1"},
+                        {"name": "E432 – Stainless Steel Phone Stand", "sku": "E432", "mrp": 350, "price": 105, "short": "Mirror-finish stainless steel phone stand.", "art": "phonestand", "color": "#94a3b8"},
+                        {"name": "E433 – Stainless Steel Phone Stand with Visiting Card Holder", "sku": "E433", "mrp": 400, "price": 135, "short": "Mirror-finish phone stand with built-in visiting card holder.", "art": "phonestand", "color": "#64748b"},
+                        {"name": "E434 – Stainless Steel Phone Stand with Card Holder and Fold-out Pen Stand", "sku": "E434", "mrp": 450, "price": 160, "short": "Mirror-finish 3-in-1 desk stand: phone, visiting cards and pen.", "art": "phonestand", "color": "#475569"},
+                        {"name": "Flintstone 4-in-1 Washable & Reusable Notebook Gift Set", "sku": "FLINTSTONE-4IN1", "mrp": 999, "price": 375, "short": "Washable, reusable notebook gift set.", "art": "notebook", "color": "#57534e"}
+                    ]
+                },
+                {
+                    "name": "Gift Sets & Combos", "art": "giftbox", "color": "#e11d48", "description": "Curated multi-item corporate gift sets in premium gift boxes.",
+                    "products": [
+                        {"name": "Q120a – 4 pc Notebook Set: A6 Notebook, Metal Pen, Loop Keychain & Card Holder", "sku": "Q120A", "mrp": 900, "price": 420, "short": "A6 notebook, metal pen, loop keychain and visiting card holder in a gift box.", "art": "giftbox", "color": "#1e3a8a"},
+                        {"name": "Q238 – Compact Set of 5: Cork Notebook, Glass Bottle, Cork Pen, Keychain & Card Holder", "sku": "Q238", "mrp": 1550, "price": 685, "featured": true, "short": "Eco cork set: notebook with magnetic flap, glass bottle with cork sleeve, cork pen, keychain with opener, card holder.", "art": "giftbox", "color": "#a16207"},
+                        {"name": "Q218 – Offix Set of 3: A5 Notebook, Metal Pen & SS Temperature Mug", "sku": "Q218", "mrp": 2430, "price": 810, "short": "Classic A5 notebook, metal pen and SS temperature mug in a magnetic gift box with handle.", "art": "giftbox", "color": "#0f172a"},
+                        {"name": "Q265 – Jumbo Set of 4: Travel Bag, Travel Organizer, 10,000 mAh Power Bank & Cookies", "sku": "Q265", "mrp": 3889, "price": 2065, "featured": true, "short": "Premium travel bag, hard-shell organizer, 10,000 mAh power bank and cookies in a gift box.", "art": "giftbox", "color": "#7c2d12"},
+                        {"name": "MYC Box – Make Your Combo", "sku": "MYC-BOX", "mrp": 699, "price": 315, "short": "Build-your-own combo gift box.", "art": "giftbox", "color": "#be185d"}
+                    ]
+                },
+                {
+                    "name": "Clocks & Gadgets", "art": "clock", "color": "#0284c7", "description": "Desk clocks, photo frame clocks and tech gadgets.",
+                    "products": [
+                        {"name": "A156 – Deskscape Hut Shape Clock with Light-up Windows", "sku": "A156", "mrp": 1339, "price": 525, "short": "Hut-shaped desk clock with light-up windows and LED backlight.", "art": "hutclock", "color": "#b45309"},
+                        {"name": "A154 – Axis Aura Digital Clock with Temperature", "sku": "A154", "mrp": 1500, "price": 640, "short": "Digital clock with temperature display and multicolour RGB backlight.", "art": "clock", "color": "#1e293b"},
+                        {"name": "A157 – FrameTime Photo Frame with LCD Clock", "sku": "A157", "mrp": 649, "price": 240, "short": "Photo frame with LCD clock and a large branding area.", "art": "frame", "color": "#334155"}
+                    ]
+                },
+                {
+                    "name": "Travel & Bags", "art": "duffle", "color": "#0f766e", "description": "Duffles and travel bags for corporate gifting.",
+                    "products": [
+                        {"name": "Bond Street Duffle Pro", "sku": "BOND-DUFFLE-PRO", "mrp": 2899, "price": 900, "short": "Spacious duffle bag for gym and weekend travel.", "art": "duffle", "color": "#1f2937"}
+                    ]
+                },
+                {
+                    "name": "Tools & Utility", "art": "toolkit", "color": "#ea580c", "description": "Handy toolkits and utility gifts.",
+                    "products": [
+                        {"name": "T15 – BitCase Heavy Duty Screwdriver Toolkit", "sku": "T15", "mrp": 900, "price": 375, "short": "Contains 24 attachments · Folding storage box.", "art": "toolkit", "color": "#ea580c"},
+                        {"name": "T16 – TaskForce 19 pc Multi-use Toolkit", "sku": "T16", "mrp": 1350, "price": 570, "short": "Screwdriver, needle-nose pliers, measuring tape & precision hammer · Folding storage box.", "art": "toolkit", "color": "#dc2626"}
+                    ]
+                },
+                {
+                    "name": "Kitchen Appliances", "art": "kettle", "color": "#059669", "description": "Portable kettles, blenders and kitchen gifts.",
+                    "products": [
+                        {"name": "Rover Portable Electric Kettle & Cook Pot", "sku": "ROVER-KETTLE", "mrp": 3999, "price": 1200, "short": "Portable electric kettle that doubles as a cook pot.", "art": "kettle", "color": "#059669"},
+                        {"name": "Zest Portable Blender Juicer", "sku": "ZEST-BLENDER", "mrp": 2799, "price": 950, "featured": true, "short": "Rechargeable portable blender and juicer.", "art": "blender", "color": "#f59e0b"}
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Trophies & Awards",
+            "description": "Premium trophies and awards for corporate recognition, sports and every achievement.",
+            "art": "trophy", "color": "#d97706", "bg": ["#fef3c7", "#fde68a"],
+            "children": [
+                {
+                    "name": "Trophies up to 9 inch", "art": "trophy", "color": "#d97706", "description": "Compact trophies from 8 to 9 inch.",
+                    "products": [
+                        {"name": "Trophy TW 1081 (9 inch)", "sku": "TW-1081", "price": 1060, "art": "trophy", "variant": "cup", "color": "#d97706", "featured": true},
+                        {"name": "Trophy TW 1080 (9 inch)", "sku": "TW-1080", "price": 790, "art": "trophy", "variant": "star", "color": "#94a3b8"},
+                        {"name": "Trophy TW 1079 (8.5 inch)", "sku": "TW-1079", "price": 990, "art": "trophy", "variant": "cup", "color": "#b45309"},
+                        {"name": "Trophy TW 2135 (9 inch)", "sku": "TW-2135", "price": 1080, "art": "trophy", "variant": "column", "color": "#d97706"},
+                        {"name": "Trophy TW 2134 (9 inch)", "sku": "TW-2134", "price": 1080, "art": "trophy", "variant": "column", "color": "#94a3b8"},
+                        {"name": "Trophy TW 2133 (9 inch)", "sku": "TW-2133", "price": 1080, "art": "trophy", "variant": "column", "color": "#2563eb"},
+                        {"name": "Trophy TW 2132 (9 inch)", "sku": "TW-2132", "price": 1080, "art": "trophy", "variant": "star", "color": "#d97706"},
+                        {"name": "Trophy TW 2130 (9 inch)", "sku": "TW-2130", "price": 1080, "art": "trophy", "variant": "cup", "color": "#94a3b8"},
+                        {"name": "Trophy TW 1077 (9 inch)", "sku": "TW-1077", "price": 830, "art": "trophy", "variant": "star", "color": "#b45309"},
+                        {"name": "Trophy TW 3047 (8 inch)", "sku": "TW-3047", "price": 630, "art": "trophy", "variant": "cup", "color": "#d97706"}
+                    ]
+                },
+                {
+                    "name": "Trophies 9.5 inch & above", "art": "trophy", "color": "#b45309", "description": "Larger trophies from 9.5 to 11 inch.",
+                    "products": [
+                        {"name": "Trophy TW 3100 (9.5 inch)", "sku": "TW-3100", "price": 830, "art": "trophy", "variant": "column", "color": "#d97706"},
+                        {"name": "Trophy TW 3099 (9.5 inch)", "sku": "TW-3099", "price": 830, "art": "trophy", "variant": "column", "color": "#94a3b8"},
+                        {"name": "Trophy TW 3074 (10.5 inch)", "sku": "TW-3074", "price": 700, "art": "trophy", "variant": "star", "color": "#d97706"},
+                        {"name": "Trophy TW 2131 (9.5 inch)", "sku": "TW-2131", "price": 1080, "art": "trophy", "variant": "cup", "color": "#2563eb"},
+                        {"name": "Trophy TW 1078 (9.5 inch)", "sku": "TW-1078", "price": 930, "art": "trophy", "variant": "cup", "color": "#d97706"},
+                        {"name": "Trophy TW 1076 (10 inch)", "sku": "TW-1076", "price": 1210, "art": "trophy", "variant": "star", "color": "#94a3b8", "featured": true},
+                        {"name": "Trophy TW 3037 (11 inch)", "sku": "TW-3037", "price": 710, "art": "trophy", "variant": "column", "color": "#b45309"},
+                        {"name": "Trophy TW 3036 (10 inch)", "sku": "TW-3036", "price": 680, "art": "trophy", "variant": "star", "color": "#d97706"},
+                        {"name": "Trophy TW 1075 (10 inch)", "sku": "TW-1075", "price": 1490, "art": "trophy", "variant": "cup", "color": "#d97706"},
+                        {"name": "Trophy TW 1074 (9.5 inch)", "sku": "TW-1074", "price": 960, "art": "trophy", "variant": "column", "color": "#94a3b8"},
+                        {"name": "Trophy TW 1073 (9.5 inch)", "sku": "TW-1073", "price": 930, "art": "trophy", "variant": "cup", "color": "#b45309"}
+                    ]
+                }
+            ]
+        }
+    ]
+}

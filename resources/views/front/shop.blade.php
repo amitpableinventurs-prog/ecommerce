@@ -41,19 +41,39 @@
             <div class="filter-card">
                 <h4>Categories</h4>
                 <ul class="filter-list">
-                    <li><a href="{{ $currentVendor ? route('vendor.show', $currentVendor) : route('shop', request()->only('q', 'sort')) }}" class="{{ ! $currentCategory && ! request('category') ? 'active' : '' }}">All products</a></li>
+                    <li><a href="{{ $currentVendor ? route('vendor.show', $currentVendor) : route('shop', request()->only('q', 'sort', 'min_price', 'max_price')) }}" class="{{ ! $currentCategory && ! request()->query('category') ? 'active' : '' }}">All products</a></li>
                     @foreach ($categories as $cat)
-                        <li><a href="{{ $currentVendor ? route('vendor.show', [$currentVendor, 'category' => $cat->id]) : route('category.show', $cat) }}"
-                               class="{{ ($currentCategory?->id === $cat->id || request('category') == $cat->id) ? 'active' : '' }}">{{ $cat->name }}</a>
+                        <li><a href="{{ $currentVendor ? route('vendor.show', [$currentVendor, 'category' => $cat->id]) : route('category.show', [$cat, ...request()->only('q', 'sort', 'min_price', 'max_price')]) }}"
+                               class="{{ ($currentCategory?->id === $cat->id || request()->query('category') == $cat->id) ? 'active' : '' }}">{{ $cat->name }}</a>
                             @if ($cat->children->isNotEmpty())
                                 <ul>@foreach ($cat->children as $child)
-                                    <li><a href="{{ $currentVendor ? route('vendor.show', [$currentVendor, 'category' => $child->id]) : route('category.show', $child) }}"
-                                           class="{{ ($currentCategory?->id === $child->id || request('category') == $child->id) ? 'active' : '' }}">{{ $child->name }}</a></li>
+                                    <li><a href="{{ $currentVendor ? route('vendor.show', [$currentVendor, 'category' => $child->id]) : route('category.show', [$child, ...request()->only('q', 'sort', 'min_price', 'max_price')]) }}"
+                                           class="{{ ($currentCategory?->id === $child->id || request()->query('category') == $child->id) ? 'active' : '' }}">{{ $child->name }}</a></li>
                                 @endforeach</ul>
                             @endif
                         </li>
                     @endforeach
                 </ul>
+            </div>
+            <div class="filter-card">
+                <h4>Budget</h4>
+                @php($priceless = request()->except(['min_price', 'max_price', 'page']))
+                <ul class="filter-list">
+                    <li><a href="{{ url()->current().'?'.http_build_query($priceless) }}" class="{{ $minPrice === null && $maxPrice === null ? 'active' : '' }}">Any price</a></li>
+                    @foreach ($budgets as $label => [$from, $to])
+                        <li><a href="{{ url()->current().'?'.http_build_query($priceless + array_filter(['min_price' => $from, 'max_price' => $to], fn ($x) => $x !== null)) }}"
+                               class="{{ $minPrice == $from && $maxPrice == $to ? 'active' : '' }}">{{ $label }}</a></li>
+                    @endforeach
+                </ul>
+                <form method="GET" class="price-range">
+                    @foreach ($priceless as $k => $v)@if (is_string($v))<input type="hidden" name="{{ $k }}" value="{{ $v }}">@endif @endforeach
+                    <label class="sr-only" for="min_price">Minimum price</label>
+                    <input type="number" id="min_price" name="min_price" min="0" step="1" placeholder="₹ Min" value="{{ $minPrice !== null ? (int) $minPrice : '' }}">
+                    <span>–</span>
+                    <label class="sr-only" for="max_price">Maximum price</label>
+                    <input type="number" id="max_price" name="max_price" min="0" step="1" placeholder="₹ Max" value="{{ $maxPrice !== null ? (int) $maxPrice : '' }}">
+                    <button type="submit" class="btn btn-light">Go</button>
+                </form>
             </div>
             @unless ($currentVendor)
                 <div class="filter-card">
@@ -83,8 +103,17 @@
             </form>
         </div>
 
-        @if (request('q'))
-            <div class="active-filters"><a href="{{ url()->current().'?'.http_build_query(request()->except(['q', 'page'])) }}">Search: {{ request('q') }} <x-icon name="x" size="14"/></a></div>
+        @if (request('q') || $minPrice !== null || $maxPrice !== null)
+            <div class="active-filters">
+                @if (request('q'))<a href="{{ url()->current().'?'.http_build_query(request()->except(['q', 'page'])) }}">Search: {{ request('q') }} <x-icon name="x" size="14"/></a>@endif
+                @if ($minPrice !== null || $maxPrice !== null)
+                    <a href="{{ url()->current().'?'.http_build_query(request()->except(['min_price', 'max_price', 'page'])) }}">Price:
+                        @if ($minPrice !== null && $maxPrice !== null) ₹{{ number_format($minPrice) }} – ₹{{ number_format($maxPrice) }}
+                        @elseif ($minPrice !== null) ₹{{ number_format($minPrice) }} &amp; above
+                        @else up to ₹{{ number_format($maxPrice) }}
+                        @endif <x-icon name="x" size="14"/></a>
+                @endif
+            </div>
         @endif
 
         @if ($products->isEmpty())
