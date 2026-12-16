@@ -14,7 +14,7 @@
         {{-- Gallery --}}
         <div class="gallery">
             @php $images = array_values(array_filter(array_merge([$product->imageUrl()], $product->galleryUrls()))); @endphp
-            <div class="main">
+            <div class="main{{ $product->hasIllustration() ? ' cover' : '' }}">
                 @if ($images)<img id="mainImage" src="{{ $images[0] }}" alt="{{ $product->name }}">
                 @else <div class="ph"><x-icon name="package" size="80"/></div>@endif
                 <div class="badges">
@@ -23,7 +23,7 @@
                 </div>
             </div>
             @if (count($images) > 1)
-                <div class="thumbs">
+                <div class="thumbs{{ $product->hasIllustration() ? ' cover' : '' }}">
                     @foreach ($images as $i => $url)
                         <button type="button" class="{{ $i === 0 ? 'active' : '' }}" data-src="{{ $url }}" aria-label="Image {{ $i + 1 }}"><img src="{{ $url }}" alt=""></button>
                     @endforeach
@@ -49,18 +49,25 @@
                 @if ($product->sku)<span class="chip chip-muted">SKU: {{ $product->sku }}</span>@endif
             </div>
 
-            <a href="{{ route('vendor.show', $product->vendor) }}" class="seller">
-                <div class="logo-img">@if ($product->vendor->logo)<img src="{{ Storage::url($product->vendor->logo) }}" alt="">@else @include('partials.placeholder', ['text' => $product->vendor->displayName()]) @endif</div>
-                <div class="grow"><span class="muted small">Sold by</span><strong>{{ $product->vendor->displayName() }} <x-icon name="verified" size="16" class="verified"/></strong></div>
-                <span class="link-arrow small">Visit store <x-icon name="arrow-right" size="16"/></span>
-            </a>
+            @if ($product->vendor->isHiddenOnStorefront())
+                <div class="seller">
+                    <div class="logo-img">@include('partials.placeholder', ['text' => config('shop.name')])</div>
+                    <div class="grow"><span class="muted small">Sold by</span><strong>{{ config('shop.name') }} <x-icon name="verified" size="16" class="verified"/></strong></div>
+                </div>
+            @else
+                <a href="{{ route('vendor.show', $product->vendor) }}" class="seller">
+                    <div class="logo-img">@if ($product->vendor->logo)<img src="{{ Storage::url($product->vendor->logo) }}" alt="">@else @include('partials.placeholder', ['text' => $product->vendor->displayName()]) @endif</div>
+                    <div class="grow"><span class="muted small">Sold by</span><strong>{{ $product->vendor->displayName() }} <x-icon name="verified" size="16" class="verified"/></strong></div>
+                    <span class="link-arrow small">Visit store <x-icon name="arrow-right" size="16"/></span>
+                </a>
+            @endif
 
             <div class="enquiry" id="enquiry">
                 @if (session('enquiry_sent'))
                     <div class="success-box">
                         <div class="ok"><x-icon name="check" size="32"/></div>
                         <h3 style="justify-content:center">Enquiry sent successfully!</h3>
-                        <p class="muted">Thank you. <strong>{{ $product->vendor->displayName() }}</strong> has received your details and will contact you shortly with the best price.</p>
+                        <p class="muted">Thank you. <strong>{{ $product->vendor->storefrontName() }}</strong> has received your details and will contact you shortly with the best price.</p>
                         <a href="{{ route('shop') }}" class="btn btn-light">Continue browsing</a>
                     </div>
                 @else

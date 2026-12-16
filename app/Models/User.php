@@ -48,6 +48,17 @@ class User extends Authenticatable
         return $this->company_name ?: $this->name;
     }
 
+    public function isHiddenOnStorefront(): bool
+    {
+        return in_array(strtolower((string) $this->email), array_map('strtolower', config('shop.hidden_vendors', [])), true);
+    }
+
+    /** Seller name shown to customers: the shop's own name for hidden vendors. */
+    public function storefrontName(): string
+    {
+        return $this->isHiddenOnStorefront() ? config('shop.name') : $this->displayName();
+    }
+
     public function products(): HasMany
     {
         return $this->hasMany(Product::class, 'vendor_id');
@@ -61,6 +72,12 @@ class User extends Authenticatable
     public function scopeVendors(Builder $query): Builder
     {
         return $query->where('role', self::ROLE_VENDOR);
+    }
+
+    /** Active vendors that may be shown on the storefront. */
+    public function scopeListed(Builder $query): Builder
+    {
+        return $query->vendors()->active()->whereNotIn('email', config('shop.hidden_vendors', []));
     }
 
     public function scopeActive(Builder $query): Builder

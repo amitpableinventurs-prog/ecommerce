@@ -58,6 +58,27 @@ The seeder copies illustrated demo images (products, categories, vendor logos) f
 `database/seeders/images` to `storage/app/public/demo`. Replace them by uploading real
 photos from the admin panel.
 
+### Gift House Group catalog
+The seeder also imports the full Gift House Group catalog (about 1,670 apparels, corporate
+gifts and trophies) as the vendor `gifthouse@example.com` / `password`. Product data comes
+from `database/seeders/data/gift-house-catalog.json`; product photos are downloaded from
+gifthousegroup.com on first run (a few minutes), resized and stored in
+`storage/app/public/gifthouse` (not committed). You can also run it on its own:
+
+```bash
+php artisan gifthouse:import             # import products, download missing photos
+php artisan gifthouse:import --refresh   # first update the snapshot from the live site
+php artisan gifthouse:import --no-images # data only
+php artisan gifthouse:placeholders       # illustration for products whose photo could not be downloaded
+```
+
+Products whose photo could not be downloaded get a generated illustration instead
+(`gifthouse/{id}.svg`); re-running `gifthouse:import` replaces it with the photo once it downloads.
+
+This vendor is hidden on the storefront (`SHOP_HIDDEN_VENDORS`, comma-separated e-mails,
+default `gifthouse@example.com`): no vendor page or listing, and its products show the shop's
+own name as the seller. The admin panel and enquiries still show the real vendor.
+
 ## Tests
 ```bash
 php artisan test

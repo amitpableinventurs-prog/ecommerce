@@ -52,6 +52,12 @@ class Product extends Model
             ->whereHas('category', fn ($q) => $q->where('is_active', true));
     }
 
+    /** True when the main image is a square demo illustration (SVG) rather than a photo. */
+    public function hasIllustration(): bool
+    {
+        return $this->image !== null && str_ends_with(strtolower($this->image), '.svg');
+    }
+
     public function imageUrl(): ?string
     {
         return $this->image ? Storage::disk('public')->url($this->image) : null;

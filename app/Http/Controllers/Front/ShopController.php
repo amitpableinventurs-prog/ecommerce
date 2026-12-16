@@ -24,14 +24,14 @@ class ShopController extends Controller
 
     public function vendor(Request $request, User $vendor)
     {
-        abort_unless($vendor->isVendor() && $vendor->is_active, 404);
+        abort_unless($vendor->isVendor() && $vendor->is_active && ! $vendor->isHiddenOnStorefront(), 404);
 
         return $this->listing($request, $vendor->displayName(), vendor: $vendor);
     }
 
     public function vendors()
     {
-        $vendors = User::vendors()->active()
+        $vendors = User::listed()
             ->withCount(['products' => fn ($q) => $q->where('is_active', true)])
             ->orderBy('company_name')->paginate(24);
 
@@ -95,7 +95,7 @@ class ShopController extends Controller
                 'Above ₹5,000' => [5000, null],
             ],
             'categories' => Category::active()->whereNull('parent_id')->with(['children' => fn ($q) => $q->where('is_active', true)])->orderBy('sort_order')->orderBy('name')->get(),
-            'vendors' => User::vendors()->active()->orderBy('company_name')->get(),
+            'vendors' => User::listed()->orderBy('company_name')->get(),
         ]);
     }
 }

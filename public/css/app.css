@@ -93,7 +93,7 @@ th{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mut
 tbody tr{transition:background .15s}
 tbody tr:hover{background:#fafaff}
 tr:last-child td{border-bottom:0}
-.thumb{width:48px;height:48px;border-radius:12px;object-fit:cover;background:var(--line-2);border:1px solid var(--line);overflow:hidden}
+.thumb{width:48px;height:48px;border-radius:12px;object-fit:contain;background:#fff;border:1px solid var(--line);overflow:hidden}
 .thumb.ph{display:flex;font-size:1rem}
 .actions{display:flex;gap:6px;justify-content:flex-end}
 .actions form{margin:0}

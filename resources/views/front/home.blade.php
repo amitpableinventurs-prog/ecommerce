@@ -20,7 +20,7 @@
         </div>
         <div class="hero-visual" aria-hidden="true">
             @foreach ($heroProducts as $i => $hp)
-                <a href="{{ route('product.show', $hp) }}" class="hero-card c{{ $i + 1 }}" tabindex="-1"><img src="{{ $hp->imageUrl() }}" alt=""></a>
+                <a href="{{ route('product.show', $hp) }}" class="hero-card c{{ $i + 1 }}{{ $hp->hasIllustration() ? ' cover' : '' }}" tabindex="-1"><img src="{{ $hp->imageUrl() }}" alt=""></a>
             @endforeach
             <div class="float-pill p1"><span class="dot" style="background:#059669"><x-icon name="check" size="18"/></span><div><strong>Enquiry sent!</strong><span class="muted small">Vendor will call you soon</span></div></div>
             <div class="float-pill p2"><span class="dot" style="background:#db2777"><x-icon name="tag" size="18"/></span><div><strong>Up to 25% off</strong><span class="muted small">On featured picks</span></div></div>

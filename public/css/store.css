@@ -115,7 +115,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .hero-stats span{color:#94a3b8;font-size:.85rem}
 .hero-visual{position:relative;height:460px}
 .hero-card{position:absolute;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-lg);border:6px solid rgba(255,255,255,.08);background:#fff;transition:transform .4s}
-.hero-card img{width:100%;height:100%;object-fit:cover}
+.hero-card img{width:100%;height:100%;object-fit:contain}
 .hero-card.c1{width:300px;height:300px;left:12%;top:20px;transform:rotate(-6deg);z-index:2}
 .hero-card.c2{width:230px;height:230px;right:0;top:0;transform:rotate(7deg)}
 .hero-card.c3{width:240px;height:240px;right:6%;bottom:0;transform:rotate(-3deg);z-index:3}
@@ -170,9 +170,9 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .product-grid.cols-3{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .p-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
 .p-card:hover{transform:translateY(-4px);box-shadow:var(--sh-lg);border-color:transparent}
-.p-card .media{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--bg-2)}
-.p-card .media img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.p-card:hover .media img{transform:scale(1.06)}
+.p-card .media{position:relative;aspect-ratio:1.41/1;overflow:hidden;background:#fff;border-bottom:1px solid var(--line)}
+.p-card .media img{width:100%;height:100%;object-fit:contain;object-position:center;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.p-card:hover .media img{transform:scale(1.04)}
 .p-card .badges{position:absolute;top:14px;left:14px;display:flex;gap:6px;flex-wrap:wrap;z-index:1}
 .p-card .quick{position:absolute;left:14px;right:14px;bottom:14px;z-index:1;opacity:0;transform:translateY(10px);transition:.25s}
 .p-card:hover .quick{opacity:1;transform:none}
@@ -262,14 +262,14 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 /* ---------- Product detail ---------- */
 .pd{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;padding:28px 0 64px;align-items:start}
 .gallery{position:sticky;top:100px}
-.gallery .main{position:relative;aspect-ratio:1/1;border-radius:var(--r-xl);overflow:hidden;background:var(--bg-2);border:1px solid var(--line)}
-.gallery .main img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.gallery .main{position:relative;aspect-ratio:1.41/1;border-radius:var(--r-xl);overflow:hidden;background:#fff;border:1px solid var(--line)}
+.gallery .main img{width:100%;height:100%;object-fit:contain;transition:opacity .25s}
 .gallery .main .badges{position:absolute;top:18px;left:18px;display:flex;gap:8px}
 .thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:14px}
-.thumbs button{padding:0;border:2px solid transparent;border-radius:14px;overflow:hidden;cursor:pointer;background:var(--bg-2);aspect-ratio:1/1;transition:.15s}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:14px;overflow:hidden;cursor:pointer;background:#fff;aspect-ratio:1.41/1;transition:.15s}
 .thumbs button:hover{border-color:var(--line)}
 .thumbs button.active{border-color:var(--brand);box-shadow:0 0 0 4px var(--brand-ring)}
-.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs img{width:100%;height:100%;object-fit:contain}
 .pd h1{font-size:clamp(1.7rem,3vw,2.4rem);margin:12px 0}
 .pd .lead{color:var(--ink-2);font-size:1.02rem}
 .pd-price{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 16px}
@@ -332,3 +332,6 @@ nav[role=navigation] span[aria-disabled] span{color:#cbd5e1}
 .price-range input{width:100%;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:.88rem}
 .price-range span{color:var(--muted)}
 .price-range .btn{padding:8px 12px;flex:none}
+/* Product images: photos are shown whole (contain); square demo illustrations fill the box */
+.p-card .media.cover img,.gallery .main.cover img,.thumbs.cover img,.hero-card.cover img{object-fit:cover}
+.gallery .main.cover,.thumbs.cover button{aspect-ratio:1/1}

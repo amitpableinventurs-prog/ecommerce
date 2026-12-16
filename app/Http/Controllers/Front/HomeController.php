@@ -17,13 +17,13 @@ class HomeController extends Controller
                 Product::visible()->whereIn('category_id', $c->descendantIds())->count()
             ));
 
-        $vendorCount = User::vendors()->active()->count();
+        $vendorCount = User::listed()->count();
 
         return view('front.home', [
             'categories' => $categories,
             'featured' => Product::visible()->where('is_featured', true)->with(['vendor', 'category'])->latest()->limit(8)->get(),
             'latest' => Product::visible()->with(['vendor', 'category'])->latest()->limit(8)->get(),
-            'vendors' => User::vendors()->active()->withCount(['products' => fn ($q) => $q->where('is_active', true)])->limit(6)->get(),
+            'vendors' => User::listed()->withCount(['products' => fn ($q) => $q->where('is_active', true)])->limit(6)->get(),
             'heroProducts' => Product::visible()->whereNotNull('image')->where('is_featured', true)->latest()->limit(3)->get(),
             'stats' => [
                 'products' => Product::visible()->count(),

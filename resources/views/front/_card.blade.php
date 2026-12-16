@@ -1,5 +1,5 @@
 <article class="p-card">
-    <div class="media">
+    <div class="media{{ $product->hasIllustration() ? ' cover' : '' }}">
         @if ($product->image)<img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}" loading="lazy">
         @else <div class="ph"><x-icon name="package" size="56"/></div>@endif
         <div class="badges">
@@ -11,7 +11,7 @@
     <div class="body">
         <span class="cat">{{ $product->category?->name }}</span>
         <a href="{{ route('product.show', $product) }}" class="name">{{ $product->name }}</a>
-        <span class="by">by {{ $product->vendor?->displayName() }} <x-icon name="verified" size="14" class="verified"/></span>
+        <span class="by">by {{ $product->vendor?->storefrontName() }} <x-icon name="verified" size="14" class="verified"/></span>
         <div class="foot">
             @if ($product->price !== null)
                 <span class="price">{{ money($product->displayPrice()) }}@if ($product->hasDiscount())<del>{{ money($product->price) }}</del>@endif</span>
