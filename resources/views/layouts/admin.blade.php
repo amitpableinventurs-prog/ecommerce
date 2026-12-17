@@ -15,6 +15,7 @@
     $me = auth()->user();
     $newEnquiries = \App\Models\Enquiry::where('status', 'new')
         ->when($me->isVendor(), fn ($q) => $q->where('vendor_id', $me->id))->count();
+    $newMessages = $me->isAdmin() ? \App\Models\ContactMessage::unread()->count() : 0;
     $nav = fn ($pattern) => request()->routeIs($pattern) ? 'active' : '';
 @endphp
 <div class="panel">
@@ -35,6 +36,11 @@
             <a href="{{ route('admin.enquiries.index') }}" class="{{ $nav('admin.enquiries.*') }}">
                 <x-icon name="inbox" size="18"/> Enquiries @if ($newEnquiries)<span class="count">{{ $newEnquiries }}</span>@endif
             </a>
+            @if ($me->isAdmin())
+                <a href="{{ route('admin.messages.index') }}" class="{{ $nav('admin.messages.*') }}">
+                    <x-icon name="mail" size="18"/> Contact messages @if ($newMessages)<span class="count">{{ $newMessages }}</span>@endif
+                </a>
+            @endif
             <div class="nav-section">Account</div>
             <a href="{{ route('admin.profile.edit') }}" class="{{ $nav('admin.profile.*') }}"><x-icon name="user" size="18"/> My Profile</a>
             <a href="{{ route('home') }}" target="_blank"><x-icon name="external" size="18"/> View Store</a>

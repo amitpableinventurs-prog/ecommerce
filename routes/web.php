@@ -19,6 +19,11 @@ Route::get('/product/{product:slug}', [Front\ProductController::class, 'show'])-
 Route::post('/product/{product:slug}/enquiry', [Front\EnquiryController::class, 'store'])
     ->middleware('throttle:10,1')
     ->name('enquiry.store');
+Route::get('/about-us', [Front\PageController::class, 'about'])->name('about');
+Route::get('/contact-us', [Front\PageController::class, 'contact'])->name('contact');
+Route::post('/contact-us', [Front\PageController::class, 'send'])
+    ->middleware('throttle:5,1')
+    ->name('contact.send');
 
 /*
 |--------------------------------------------------------------------------
@@ -47,6 +52,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::middleware('admin')->group(function () {
             Route::resource('categories', Admin\CategoryController::class)->except('show');
             Route::resource('vendors', Admin\VendorController::class)->except('show');
+            Route::resource('messages', Admin\ContactMessageController::class)->only(['index', 'show', 'destroy']);
         });
     });
 });

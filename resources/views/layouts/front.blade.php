@@ -31,6 +31,8 @@
             <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Home</a>
             <a href="{{ route('shop') }}" class="{{ request()->routeIs('shop', 'category.show', 'product.show') ? 'active' : '' }}">Shop</a>
             <a href="{{ route('vendors.index') }}" class="{{ request()->routeIs('vendors.index', 'vendor.show') ? 'active' : '' }}">Vendors</a>
+            <a href="{{ route('about') }}" class="{{ request()->routeIs('about') ? 'active' : '' }}">About Us</a>
+            <a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'active' : '' }}">Contact Us</a>
         </nav>
         <form class="search" action="{{ route('shop') }}" method="GET" role="search">
             <x-icon name="search" size="18"/>
@@ -55,6 +57,8 @@
                     <li><a href="{{ route('shop') }}">All products</a></li>
                     <li><a href="{{ route('vendors.index') }}">Vendors</a></li>
                     <li><a href="{{ route('shop', ['sort' => 'price_asc']) }}">Best prices</a></li>
+                    <li><a href="{{ route('about') }}">About us</a></li>
+                    <li><a href="{{ route('contact') }}">Contact us</a></li>
                 </ul>
             </div>
             <div>
@@ -70,7 +74,9 @@
                 <ul class="contact">
                     @if (config('shop.contact_email'))<li><x-icon name="mail" size="16"/><a href="mailto:{{ config('shop.contact_email') }}">{{ config('shop.contact_email') }}</a></li>@endif
                     @if (config('shop.contact_phone'))<li><x-icon name="phone" size="16"/><a href="tel:{{ config('shop.contact_phone') }}">{{ config('shop.contact_phone') }}</a></li>@endif
+                    @if (config('shop.contact_address'))<li><x-icon name="pin" size="16"/> {{ config('shop.contact_address') }}</li>@endif
                     <li><x-icon name="clock" size="16"/> Vendors reply within 24 hours</li>
+                    <li><x-icon name="message" size="16"/><a href="{{ route('contact') }}">Send us a message</a></li>
                 </ul>
             </div>
         </div>

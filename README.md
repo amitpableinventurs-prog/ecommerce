@@ -13,6 +13,7 @@ admin panel, linked to the product and its vendor.
 - Product page with image gallery, vendor info, related products and the enquiry form
 - Products with no price are shown as "Price on request"
 - Enquiry form: server-side validation, rate limiting (10/min/IP) and a honeypot anti-spam field
+- About Us (`/about-us`) and Contact Us (`/contact-us`) pages; the contact form (5/min/IP, honeypot) saves messages for admins
 
 **Panel (`/admin`)**: role-based, with two roles
 | | Admin | Vendor |
@@ -22,6 +23,7 @@ admin panel, linked to the product and its vendor.
 | Categories (CRUD, nested parent/child) | ✔ | ✖ |
 | Vendors (CRUD, login accounts, enable/disable) | ✔ | ✖ |
 | Enquiries: list, search, filter, status (New / Contacted / Closed), internal note, CSV export | all | own products only |
+| Contact messages from the Contact Us page (read / unread, search, delete) | ✔ | ✖ |
 | Profile & password | ✔ | ✔ |
 
 Disabling a vendor blocks their login and hides their products from the store.
@@ -50,7 +52,10 @@ SHOP_NAME=MarketHub
 SHOP_CURRENCY=₹
 SHOP_CONTACT_EMAIL=
 SHOP_CONTACT_PHONE=
+SHOP_CONTACT_ADDRESS=
+SHOP_BUSINESS_HOURS=
 ```
+The contact details appear in the footer and on the Contact Us page when set.
 
 No Node/Vite build is required: storefront styles are in `public/css/store.css`, panel styles in `public/css/app.css`.
 
