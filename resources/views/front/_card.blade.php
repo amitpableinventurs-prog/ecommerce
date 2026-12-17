@@ -1,6 +1,6 @@
 <article class="p-card">
     <div class="media{{ $product->hasIllustration() ? ' cover' : '' }}">
-        @if ($product->image)<img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}" loading="lazy">
+        @if ($product->image)<img src="{{ $product->thumbUrl() }}" alt="{{ $product->name }}" loading="lazy" decoding="async">
         @else <div class="ph"><x-icon name="package" size="56"/></div>@endif
         <div class="badges">
             @if ($product->hasDiscount())<span class="chip chip-sale">−{{ $product->discountPercent() }}%</span>@endif

@@ -16,7 +16,16 @@ class ImageUpload
 
         self::delete($old);
 
-        return $file->store($dir, 'public');
+        return self::store($file, $dir);
+    }
+
+    /** Store an upload on the public disk together with its thumbnail. */
+    public static function store(UploadedFile $file, string $dir): string
+    {
+        $path = $file->store($dir, 'public');
+        Thumbnail::make($path);
+
+        return $path;
     }
 
     public static function delete(?string $path): void
@@ -24,5 +33,6 @@ class ImageUpload
         if ($path && Storage::disk('public')->exists($path)) {
             Storage::disk('public')->delete($path);
         }
+        Thumbnail::delete($path);
     }
 }

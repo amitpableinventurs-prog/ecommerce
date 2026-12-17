@@ -106,7 +106,7 @@ class ProductController extends Controller
     {
         return [
             'product' => $product,
-            'categories' => Category::with('parent')->orderBy('name')->get(),
+            'categories' => Category::allWithParents(),
             'vendors' => $request->user()->isAdmin() ? User::vendors()->orderBy('name')->get() : collect(),
         ];
     }
@@ -114,7 +114,7 @@ class ProductController extends Controller
     private function storeGallery(Request $request, array $gallery): array
     {
         foreach ((array) $request->file('gallery', []) as $file) {
-            $gallery[] = $file->store('products/gallery', 'public');
+            $gallery[] = ImageUpload::store($file, 'products/gallery');
         }
 
         return $gallery;

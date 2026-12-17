@@ -26,7 +26,7 @@ class CategoryController extends Controller
     {
         return view('admin.categories.form', [
             'category' => new Category(['is_active' => true]),
-            'parents' => Category::orderBy('name')->get(),
+            'parents' => Category::allWithParents(),
         ]);
     }
 
@@ -47,7 +47,7 @@ class CategoryController extends Controller
 
         return view('admin.categories.form', [
             'category' => $category,
-            'parents' => Category::whereNotIn('id', $exclude)->orderBy('name')->get(),
+            'parents' => Category::allWithParents()->reject(fn (Category $c) => in_array($c->id, $exclude, true)),
         ]);
     }
 

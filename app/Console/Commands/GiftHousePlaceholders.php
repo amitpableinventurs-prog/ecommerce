@@ -9,7 +9,8 @@ use Illuminate\Support\Facades\Storage;
 
 /**
  * Gives every Gift House product that has no downloaded photo a generated illustration
- * (gifthouse/{id}.svg): artwork for its category plus the product code and name.
+ * (gifthouse/{catalog id}.svg, the id in its GH-{id} SKU, which is where gifthouse:import
+ * looks for it): artwork for its category plus the product code and name.
  * gifthouse:import replaces these with real photos once the photos can be downloaded.
  */
 class GiftHousePlaceholders extends Command
@@ -51,7 +52,9 @@ class GiftHousePlaceholders extends Command
 
         $count = 0;
         foreach ($query->get() as $product) {
-            $path = "gifthouse/{$product->id}.svg";
+            // Same name as the photo it stands in for, so gifthouse:import can find it.
+            $id = preg_match('/^GH-(\d+)$/', (string) $product->sku, $m) ? $m[1] : "p{$product->id}";
+            $path = "gifthouse/{$id}.svg";
             if ($this->option('force') || ! $disk->exists($path)) {
                 $disk->put($path, $this->svg($product));
             }

@@ -13,9 +13,9 @@
     <div class="pd">
         {{-- Gallery --}}
         <div class="gallery">
-            @php $images = array_values(array_filter(array_merge([$product->imageUrl()], $product->galleryUrls()))); @endphp
+            @php $images = $product->images(); @endphp
             <div class="main{{ $product->hasIllustration() ? ' cover' : '' }}">
-                @if ($images)<img id="mainImage" src="{{ $images[0] }}" alt="{{ $product->name }}">
+                @if ($images)<img id="mainImage" src="{{ $images[0]['full'] }}" alt="{{ $product->name }}" fetchpriority="high">
                 @else <div class="ph"><x-icon name="package" size="80"/></div>@endif
                 <div class="badges">
                     @if ($product->hasDiscount())<span class="chip chip-sale">−{{ $product->discountPercent() }}% OFF</span>@endif
@@ -24,8 +24,8 @@
             </div>
             @if (count($images) > 1)
                 <div class="thumbs{{ $product->hasIllustration() ? ' cover' : '' }}">
-                    @foreach ($images as $i => $url)
-                        <button type="button" class="{{ $i === 0 ? 'active' : '' }}" data-src="{{ $url }}" aria-label="Image {{ $i + 1 }}"><img src="{{ $url }}" alt=""></button>
+                    @foreach ($images as $i => $img)
+                        <button type="button" class="{{ $i === 0 ? 'active' : '' }}" data-src="{{ $img['full'] }}" aria-label="Image {{ $i + 1 }}"><img src="{{ $img['thumb'] }}" alt="" loading="lazy"></button>
                     @endforeach
                 </div>
             @endif

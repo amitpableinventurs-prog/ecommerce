@@ -27,7 +27,7 @@
             <div class="card-head"><h3><x-icon name="package" size="18"/> Product</h3></div>
             <div class="card-body flex">
                 @if ($enquiry->product)
-                    @if ($enquiry->product->image)<img class="thumb" src="{{ $enquiry->product->imageUrl() }}" alt="">@else @include('partials.placeholder', ['text' => $enquiry->product->name, 'class' => 'thumb']) @endif
+                    @if ($enquiry->product->image)<img class="thumb" src="{{ $enquiry->product->thumbUrl() }}" alt="">@else @include('partials.placeholder', ['text' => $enquiry->product->name, 'class' => 'thumb']) @endif
                     <div>
                         <strong>{{ $enquiry->product->name }}</strong>
                         <div class="muted small">{{ $enquiry->product->category?->name }} · @if ($enquiry->product->price !== null){{ money($enquiry->product->displayPrice()) }}@else Price on request @endif</div>

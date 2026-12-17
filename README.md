@@ -74,11 +74,26 @@ gifthousegroup.com on first run (a few minutes), resized and stored in
 php artisan gifthouse:import             # import products, download missing photos
 php artisan gifthouse:import --refresh   # first update the snapshot from the live site
 php artisan gifthouse:import --no-images # data only
+php artisan gifthouse:import --concurrency=2  # if gifthousegroup.com refuses parallel downloads
 php artisan gifthouse:placeholders       # illustration for products whose photo could not be downloaded
 ```
 
 Products whose photo could not be downloaded get a generated illustration instead
-(`gifthouse/{id}.svg`); re-running `gifthouse:import` replaces it with the photo once it downloads.
+(`gifthouse/{catalog id}.svg`); re-running `gifthouse:import` replaces it with the photo once it downloads.
+
+### Images and thumbnails
+Product cards, category tiles and admin lists use small thumbnails (max 480 px) stored under
+`storage/app/public/thumbs/`; product pages show the full image. Uploads and `gifthouse:import`
+create them automatically. For images added any other way, run:
+
+```bash
+php artisan images:thumbnails            # add missing thumbnails (--force to rebuild all)
+```
+
+## Performance notes
+- SQLite runs in WAL mode with `synchronous=normal` (`DB_JOURNAL_MODE`, `DB_SYNCHRONOUS` in `.env`).
+- In production run `php artisan optimize` after each deploy (caches config, routes, views and events).
+- Xdebug slows every request considerably; disable it (`xdebug.mode=off`) when not debugging.
 
 This vendor is hidden on the storefront (`SHOP_HIDDEN_VENDORS`, comma-separated e-mails,
 default `gifthouse@example.com`): no vendor page or listing, and its products show the shop's

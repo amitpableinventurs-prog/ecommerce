@@ -20,7 +20,7 @@
         </div>
         <div class="hero-visual" aria-hidden="true">
             @foreach ($heroProducts as $i => $hp)
-                <a href="{{ route('product.show', $hp) }}" class="hero-card c{{ $i + 1 }}{{ $hp->hasIllustration() ? ' cover' : '' }}" tabindex="-1"><img src="{{ $hp->imageUrl() }}" alt=""></a>
+                <a href="{{ route('product.show', $hp) }}" class="hero-card c{{ $i + 1 }}{{ $hp->hasIllustration() ? ' cover' : '' }}" tabindex="-1"><img src="{{ $hp->thumbUrl() }}" alt=""></a>
             @endforeach
             <div class="float-pill p1"><span class="dot" style="background:#059669"><x-icon name="check" size="18"/></span><div><strong>Enquiry sent!</strong><span class="muted small">Vendor will call you soon</span></div></div>
             <div class="float-pill p2"><span class="dot" style="background:#db2777"><x-icon name="tag" size="18"/></span><div><strong>Up to 25% off</strong><span class="muted small">On featured picks</span></div></div>
@@ -51,7 +51,7 @@
         <div class="cat-grid">
             @foreach ($categories as $category)
                 <a href="{{ route('category.show', $category) }}" class="cat-card">
-                    @if ($category->image)<img src="{{ Storage::url($category->image) }}" alt="" loading="lazy">@else <div class="ph"><x-icon name="layers" size="56"/></div>@endif
+                    @if ($category->image)<img src="{{ \App\Support\Thumbnail::url($category->image) }}" alt="" loading="lazy" decoding="async">@else <div class="ph"><x-icon name="layers" size="56"/></div>@endif
                     <div class="info">
                         <div><h3>{{ $category->name }}</h3><span class="count">{{ $category->visible_products_count }} {{ Str::plural('product', $category->visible_products_count) }}</span></div>
                         <span class="go"><x-icon name="arrow-right" size="18"/></span>

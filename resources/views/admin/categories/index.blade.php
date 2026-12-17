@@ -15,7 +15,7 @@
         <tbody>
         @forelse ($categories as $category)
             <tr>
-                <td style="width:60px">@if ($category->image)<img class="thumb" src="{{ Storage::url($category->image) }}" alt="">@else @include('partials.placeholder', ['text' => $category->name, 'class' => 'thumb']) @endif</td>
+                <td style="width:60px">@if ($category->image)<img class="thumb" src="{{ \App\Support\Thumbnail::url($category->image) }}" alt="" loading="lazy">@else @include('partials.placeholder', ['text' => $category->name, 'class' => 'thumb']) @endif</td>
                 <td><strong>{{ $category->name }}</strong><div class="muted small">/{{ $category->slug }}</div></td>
                 <td>{{ $category->parent?->name ?? '—' }}</td>
                 <td>{{ $category->products_count }}</td>

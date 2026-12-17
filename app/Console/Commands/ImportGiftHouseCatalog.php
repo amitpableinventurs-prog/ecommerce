@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Console\Command;
+use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\Pool;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\DB;
@@ -60,6 +61,7 @@ class ImportGiftHouseCatalog extends Command
         }
 
         $this->categoryImages();
+        $this->call('images:thumbnails');
         $this->info('Done.');
 
         return self::SUCCESS;
@@ -345,7 +347,7 @@ class ImportGiftHouseCatalog extends Command
         });
     }
 
-    private function http(): \Illuminate\Http\Client\PendingRequest
+    private function http(): PendingRequest
     {
         return Http::withOptions(['verify' => $this->caBundle()]);
     }

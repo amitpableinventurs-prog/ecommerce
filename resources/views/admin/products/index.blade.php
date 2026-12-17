@@ -28,7 +28,7 @@
         <tbody>
         @forelse ($products as $product)
             <tr>
-                <td style="width:60px">@if ($product->image)<img class="thumb" src="{{ $product->imageUrl() }}" alt="">@else @include('partials.placeholder', ['text' => $product->name, 'class' => 'thumb']) @endif</td>
+                <td style="width:60px">@if ($product->image)<img class="thumb" src="{{ $product->thumbUrl() }}" alt="" loading="lazy">@else @include('partials.placeholder', ['text' => $product->name, 'class' => 'thumb']) @endif</td>
                 <td><strong>{{ $product->name }}</strong>
                     <div class="muted small">{{ $product->sku ? 'SKU: '.$product->sku : '' }}</div></td>
                 <td>{{ $product->category?->name }}</td>

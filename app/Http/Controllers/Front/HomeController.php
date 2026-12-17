@@ -11,10 +11,14 @@ class HomeController extends Controller
 {
     public function index()
     {
+        // One grouped count instead of a count query per category.
+        $perCategory = Product::visible()->toBase()->selectRaw('category_id, count(*) as total')
+            ->groupBy('category_id')->pluck('total', 'category_id');
+
         $categories = Category::active()->whereNull('parent_id')->orderBy('sort_order')->orderBy('name')->limit(8)->get()
             ->each(fn (Category $c) => $c->setAttribute(
                 'visible_products_count',
-                Product::visible()->whereIn('category_id', $c->descendantIds())->count()
+                collect($c->descendantIds())->sum(fn ($id) => (int) ($perCategory[$id] ?? 0))
             ));
 
         $vendorCount = User::listed()->count();
