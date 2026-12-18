@@ -41,7 +41,9 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => '/storage', // relative, so images work on any host/port
+            // Relative, so images work on any host/port; set STORAGE_URL when the shop runs in a
+            // subfolder (e.g. /corporate_gift/storage).
+            'url' => env('STORAGE_URL', '/storage'),
             'visibility' => 'public',
             'throw' => false,
             'report' => false,
